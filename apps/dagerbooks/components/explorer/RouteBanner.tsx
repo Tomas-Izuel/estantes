@@ -2,6 +2,7 @@
 
 import { Dotted } from "@/components/page/Dotted";
 import Link from "next/link";
+import type { Vista } from "@/lib/view";
 import type { CSSProperties } from "react";
 import { LineDisc } from "@/components/ui/LineDisc";
 import { ROUTE_KIND_LABELS } from "@/lib/labels";
@@ -10,7 +11,7 @@ import styles from "./RouteBanner.module.css";
 
 interface RouteBannerProps {
   route: RouteSummary;
-  vista: "grafo" | "subte";
+  vista: Vista;
   onExit(): void;
 }
 

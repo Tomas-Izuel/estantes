@@ -90,17 +90,21 @@
     line-height: 1.35;
   }
 
+  /* Icons only, like the view control; a rule separates the two groups. */
   .label {
-    display: grid;
-    align-items: center;
-    padding: 0 var(--space-2);
-    border-block-end: 0;
-    border-inline: var(--hairline) solid var(--rule);
-    font-size: 0.625rem;
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .options {
     grid-template-columns: repeat(3, 2.75rem);
+    /* Separa de verdad los dos grupos: dos botones activos juntos no se leen como una sola elección. */
+    margin-inline-start: var(--space-2);
+    border-inline-start: var(--rule-width) solid var(--rule-strong);
   }
 
   .name {

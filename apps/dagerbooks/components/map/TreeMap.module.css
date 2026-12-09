@@ -1,0 +1,426 @@
+/*
+ * Vista Árbol: árbol de decisiones horizontal. Las ramas son codos rectos de 2px dibujados con
+ * pseudo-elementos: el lomo vertical (--spine, tinta del padre) y el ramal de cada hijo (--edge,
+ * tinta de su línea). Sin SVG ni medidas: el árbol se acomoda solo y se recorre con scroll.
+ */
+.view {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.scroller {
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  /* Abajo a la izquierda flotan el aviso y los enlaces del mapa: el árbol deja lugar para salir de abajo. */
+  --links: 14rem;
+  padding-block: calc(var(--tree-top) + var(--space-6)) calc(var(--tree-bottom) + var(--links));
+  padding-inline: var(--space-6) calc(var(--tree-right) + var(--space-6));
+  scroll-padding: var(--tree-top) var(--tree-right) calc(var(--tree-bottom) + var(--links)) var(--space-6);
+}
+
+/* Con riel, el riel ya dejó libre el cartel de arriba. */
+.view[data-rail] .scroller {
+  padding-block-start: var(--space-4);
+  scroll-padding-block-start: 0;
+}
+
+/* Riel del camino: las decisiones que ya no entran a lo ancho, como una vía corta. Tocar una vuelve a ella. */
+.rail {
+  min-inline-size: 0;
+  overflow: hidden;
+  padding-block-start: calc(var(--tree-top) + var(--space-4));
+  padding-inline: var(--space-6) calc(var(--tree-right) + var(--space-6));
+}
+
+/* Una sola fila: lo que no entra se acorta, nunca baja a pisar el árbol. */
+.rail ol {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rail li {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+.rail li + li::before {
+  flex: none;
+}
+
+/* Se achica primero lo más viejo; el último paso queda entero. */
+/* La pregunta y la línea van enteras; se acortan solo los títulos de libros. */
+.rail li[data-kind="fixed"] {
+  flex-shrink: 0;
+}
+
+.rail li[data-kind="fixed"] .crumb {
+  max-inline-size: none;
+}
+
+/* Tramo de vía entre paradas del riel, en la tinta de la parada que sigue. */
+.rail li + li::before {
+  content: "";
+  inline-size: var(--space-4);
+  border-block-start: var(--rule-width) solid var(--ink);
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  max-inline-size: 16rem;
+  min-block-size: 2.75rem;
+  padding: 0 var(--space-3);
+  border: var(--rule-width) solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+  color: var(--fg);
+  font-family: var(--font-sign);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out-expo);
+}
+
+.crumb > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crumb:hover {
+  border-color: var(--ink);
+}
+
+.crumb:focus-visible {
+  outline: var(--rule-width) solid var(--focus);
+  outline-offset: 2px;
+}
+
+.crumbStation {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  overflow: visible;
+}
+
+/* La pregunta de la decisión en pantalla cuando sus padres se plegaron en el riel. */
+.question {
+  flex: none;
+  inline-size: 8rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+/* El primer cartel visible cuando lo anterior se plegó en el riel. */
+.start {
+  display: flex;
+  align-items: center;
+}
+
+.start > .line,
+.start > .book {
+  border-color: var(--ink);
+}
+
+.tree {
+  --gap: calc(var(--space-6) * var(--density-k));
+  --stroke: var(--rule-width);
+  display: flex;
+  align-items: center;
+  /* centrado que no corta: los márgenes automáticos nunca empujan fuera del scroll */
+  margin: auto;
+  margin-inline-start: 0;
+}
+
+/* La raíz: el cartel de la primera pregunta. */
+.root {
+  flex: none;
+  inline-size: 8rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--fg);
+}
+
+.branch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  margin: 0;
+  padding: 0 0 0 var(--gap);
+  list-style: none;
+  /* backwards: al terminar no queda un clip-path que recorte el foco de la última columna. */
+  animation: grow var(--dur-route) var(--ease-out-expo) backwards;
+}
+
+/* Del padre al lomo. */
+.branch::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  inline-size: var(--gap);
+  border-block-start: var(--stroke) solid var(--spine, var(--fg));
+  translate: 0 -50%;
+}
+
+/* El camino elegido se enciende de punta a punta: del padre al lomo y del lomo al hijo. */
+.branch:has(> .item[data-path])::before {
+  border-block-start-width: calc(var(--stroke) * 2);
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--space-1) * var(--density-k));
+  padding-inline-start: var(--gap);
+}
+
+/* Ramal de cada hijo, en su tinta. */
+.item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  inline-size: var(--gap);
+  border-block-start: var(--stroke) solid var(--edge);
+  translate: 0 -50%;
+  transition: opacity var(--dur-base) var(--ease-out-expo);
+}
+
+/* Lomo: une los ramales del primero al último hijo. */
+.item::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 0;
+  border-inline-start: var(--stroke) solid var(--spine, var(--fg));
+  translate: -50% 0;
+}
+
+.item:first-child::after {
+  inset-block-start: 50%;
+}
+
+.item:last-child::after {
+  inset-block-end: 50%;
+}
+
+.item:only-child::after {
+  display: none;
+}
+
+/* El camino elegido: ramal más grueso. */
+.item[data-path]::before {
+  border-block-start-width: calc(var(--stroke) * 2);
+}
+
+/* La regla del tercio de tinta: lo no elegido (o fuera del filtro) baja a un tercio. */
+.item[data-dim] > .line,
+.item[data-dim] > .book,
+.item[data-dim]::before {
+  opacity: var(--dim-opacity);
+}
+
+.item[data-dim] > .line:is(:hover, :focus-visible),
+.item[data-dim] > .book:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+/* Nodos: carteles de 2px; en reposo el borde está pero no se ve. */
+.line,
+.book {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: none;
+  min-block-size: 2.75rem;
+  padding: calc(var(--space-2) * var(--density-k)) var(--space-3);
+  border: var(--rule-width) solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--fg);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out-expo),
+    border-color var(--dur-fast) var(--ease-out-expo),
+    opacity var(--dur-base) var(--ease-out-expo);
+}
+
+.line {
+  inline-size: max-content;
+  min-inline-size: 16rem;
+  max-inline-size: 27rem;
+}
+
+.book {
+  inline-size: 16rem;
+}
+
+.line:hover,
+.book:hover {
+  background: var(--surface);
+}
+
+.line:focus-visible,
+.book:focus-visible {
+  outline: var(--rule-width) solid var(--focus);
+  outline-offset: 2px;
+}
+
+.item[data-path] > .line,
+.item[data-path] > .book {
+  border-color: var(--ink);
+}
+
+/* El libro abierto en el panel: cartel de estación con la banda de su línea abajo. */
+.book[data-selected] {
+  padding-block-end: calc(var(--space-2) * var(--density-k) - 4px);
+  border-block-end-width: 6px;
+  background: var(--surface-raised);
+}
+
+.station {
+  flex: none;
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+  overflow: visible;
+}
+
+.text {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.lineRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.lineName {
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-family: var(--font-sign);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  font-family: var(--font-sign);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+}
+
+.tag {
+  padding: 1px var(--space-2);
+  border: var(--hairline) solid var(--fg-muted);
+  border-radius: var(--radius);
+  color: var(--fg);
+}
+
+/* La pregunta de la decisión que sigue, en el nodo donde termina el camino. */
+.ask {
+  margin-block-start: var(--space-1);
+  font-family: var(--font-sign);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* La rama crece desde su padre, como una vía que se tiende. */
+@keyframes grow {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (max-width: 899px) {
+  .scroller {
+    padding-inline: var(--space-4) calc(var(--tree-right) + var(--space-4));
+  }
+
+  .rail {
+    padding-inline: var(--space-4) calc(var(--tree-right) + var(--space-4));
+  }
+
+  .root,
+  .question {
+    inline-size: 7rem;
+    font-size: var(--text-xl);
+  }
+
+  /* En el teléfono no entra todo: también la línea se acorta antes que bajar de fila. */
+  .rail li[data-kind="fixed"] + li[data-kind="fixed"] {
+    flex-shrink: 1;
+  }
+
+  .line {
+    inline-size: 15rem;
+    min-inline-size: 0;
+  }
+
+  .lineName {
+    white-space: normal;
+  }
+
+  .book {
+    inline-size: 13.5rem;
+  }
+}
