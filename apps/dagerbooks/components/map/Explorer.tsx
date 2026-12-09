@@ -65,7 +65,19 @@ const SubwayMap = dynamic(() => import("./SubwayMap").then((m) => m.SubwayMap), 
     </p>
   ),
 });
-const preloadSubway = () => void import("./SubwayMap");
+// The tree view is its own lazy chunk too.
+const TreeMap = dynamic(() => import("./TreeMap").then((m) => m.TreeMap), {
+  ssr: false,
+  loading: () => (
+    <p className={styles.stub} role="status">
+      Armando el árbol…
+    </p>
+  ),
+});
+const preloadViews = () => {
+  void import("./SubwayMap");
+  void import("./TreeMap");
+};
 
 /** Cross-fade length; keep in sync with `--view-fade` in Explorer.module.css. */
 const VIEW_FADE_MS = 240;
@@ -139,9 +151,9 @@ export function Explorer({ geometry: geometrySet, lines, explorerNodes, searchDo
   // Screen readers hear the switch (not the first load): derived, so it changes with the view.
   const announcement = !viewSeen.switched
     ? ""
-    : state.vista === "subte"
-      ? `Vista ${VISTA_LABEL.subte.toLowerCase()}: ${lines.length} líneas`
-      : `Vista ${VISTA_LABEL.grafo.toLowerCase()}`;
+    : state.vista === "grafo"
+      ? `Vista ${VISTA_LABEL.grafo.toLowerCase()}`
+      : `Vista ${VISTA_LABEL[state.vista].toLowerCase()}: ${lines.length} líneas`;
   const geometry = useMemo(() => resolveGeometry(geometrySet, density), [geometrySet, density]);
 
   // Line focus: a single line takes the whole circle. Computed here, in the client, from data the
@@ -366,7 +378,24 @@ export function Explorer({ geometry: geometrySet, lines, explorerNodes, searchDo
               inert={!active || undefined}
               aria-hidden={!active || undefined}
             >
-              {v === "subte" ? (
+              {v === "arbol" ? (
+                <TreeMap
+                  ref={active ? mapRef : undefined}
+                  nodes={geometrySet.nodes}
+                  explorerNodes={explorerNodes}
+                  lines={lines}
+                  activeTopic={state.tema}
+                  selection={selection}
+                  activeRecs={state.rec}
+                  recLabels={recLabels}
+                  read={read}
+                  onSelect={selectBook}
+                  onTopic={setTopic}
+                  insets={insets}
+                  safe={safeInsets}
+                  density={density}
+                />
+              ) : v === "subte" ? (
                 <SubwayMap
                   ref={active ? mapRef : undefined}
                   set={geometrySet}
@@ -411,14 +440,18 @@ export function Explorer({ geometry: geometrySet, lines, explorerNodes, searchDo
 
         <div ref={signRef} className={styles.density} data-focus={state.tema ? "true" : undefined} data-vista={state.vista}>
           <div className={styles.sign}>
-            <ViewControl vista={state.vista} onVista={setVista} onIntent={preloadSubway} />
+            <ViewControl vista={state.vista} onVista={setVista} onIntent={preloadViews} />
             <DensityControl
               density={density}
               onDensity={onDensity}
               hint={
-                state.tema
-                  ? "Estás viendo una sola línea. Tocá su disco o «Ver todo el mapa» para volver."
-                  : state.vista === "subte"
+                state.vista === "arbol"
+                  ? state.tema
+                    ? "Tocá un libro para ver a qué lleva, o la línea otra vez para cerrar la rama."
+                    : "Cada respuesta abre una rama: elegí una línea y después un libro para ver a qué lleva."
+                  : state.tema
+                    ? "Estás viendo una sola línea. Tocá su disco o «Ver todo el mapa» para volver."
+                    : state.vista === "subte"
                     ? "Cada línea es una banda y las zonas son los niveles. Tocá un disco para ver una sola."
                     : "Tocá una línea, en su disco o en la cartelera, para verla sola: con más detalle y tranquilidad."
               }
@@ -446,14 +479,17 @@ export function Explorer({ geometry: geometrySet, lines, explorerNodes, searchDo
           </div>
         </div>
 
-        <div className={styles.controls}>
-          <MapControls
-            onZoomIn={() => mapRef.current?.zoomIn()}
-            onZoomOut={() => mapRef.current?.zoomOut()}
-            onReset={() => mapRef.current?.reset()}
-            onCenterSelected={selectedId ? () => mapRef.current?.centerOn(selectedId, 1.15) : undefined}
-          />
-        </div>
+        {/* The tree has no camera: it scrolls, so zoom controls would do nothing. */}
+        {state.vista !== "arbol" ? (
+          <div className={styles.controls}>
+            <MapControls
+              onZoomIn={() => mapRef.current?.zoomIn()}
+              onZoomOut={() => mapRef.current?.zoomOut()}
+              onReset={() => mapRef.current?.reset()}
+              onCenterSelected={selectedId ? () => mapRef.current?.centerOn(selectedId, 1.15) : undefined}
+            />
+          </div>
+        ) : null}
 
         {selectedId && entry ? (
           <div className={styles.panelSlot}>

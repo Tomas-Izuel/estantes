@@ -15,6 +15,14 @@ function ViewGlyph({ vista }: { vista: Vista }) {
           <circle cx="17" cy="14.1" r="1.3" fill="currentColor" stroke="none" />
           <circle cx="3" cy="14.1" r="1.3" fill="currentColor" stroke="none" />
         </>
+      ) : vista === "arbol" ? (
+        <>
+          <path d="M5 10H8M8 3.5V16.5M8 3.5H12M8 10H12M8 16.5H12" strokeLinejoin="round" />
+          <circle cx="3.5" cy="10" r="1.8" fill="currentColor" stroke="none" />
+          <circle cx="15.5" cy="3.5" r="1.6" />
+          <circle cx="15.5" cy="10" r="1.6" />
+          <circle cx="15.5" cy="16.5" r="1.6" />
+        </>
       ) : (
         <>
           <path d="M2 10H11L16 5H18M11 10H18M11 10 16 15H18" strokeLinejoin="round" />
@@ -28,7 +36,7 @@ function ViewGlyph({ vista }: { vista: Vista }) {
 }
 
 /**
- * Choice of map view (Grafo | Subte). Same ruled segmented style as DensityControl and the same
+ * Choice of map view (Grafo | Subte | Árbol). Same ruled segmented style as DensityControl and the same
  * radiogroup keyboard model (arrows / Home / End). It is a presentation mode, not navigation, so
  * it is not a tablist. Meant to sit inside the shared sign; on a phone it collapses to icons.
  */
