@@ -7,7 +7,7 @@
  *   registry-init                 completa el registro bibliográfico con los libros de la app
  *   import-state --legacy <dir>   importa el estado de una carpeta de research anterior
  *   discover [--from-export <dir>]   * canales de YouTube de la config, o un export de Instagram
- *   fetch-subs [--limit n]        * subtítulos automáticos → txt/ (marca transcribed)
+ *   fetch-subs [--ids a,b] [--limit n]  * subtítulos automáticos → txt/ (marca transcribed)
  *   transcribe [--ids a,b] [--limit n]  * Whisper local para lo que no tiene subtítulos
  *   batch [--cap bytes]           tandas de transcripciones para extraer (batches/bNN.tsv)
  *   split --id <id> [--max-chars n]     parte una transcripción larga (parts/<id>/partN.txt)
@@ -92,7 +92,7 @@ export const COMMANDS: Record<string, Command> = {
     stateSummary(ctx);
   },
   discover: (ctx, args) => discover(ctx, { fromExport: flag(args, "from-export") }),
-  "fetch-subs": (ctx, args) => fetchSubs(ctx, { limit: num(args, "limit") }),
+  "fetch-subs": (ctx, args) => fetchSubs(ctx, { ids: list(args, "ids"), limit: num(args, "limit") }),
   transcribe: (ctx, args) => transcribeSources(ctx, { ids: list(args, "ids"), limit: num(args, "limit") }),
   batch: (ctx, args) => batch(ctx, { cap: num(args, "cap") }),
   split: (ctx, args) => split(ctx, required(args, "id"), num(args, "max-chars")),

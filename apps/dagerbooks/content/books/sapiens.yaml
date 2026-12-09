@@ -47,7 +47,7 @@ sources:
     timestamp: "1:51:43"
     quote: "Te abre un poco la mente, te da como algunos interesantes, lecturas interesantes de la historia y demás."
     stance: "recommends"
-leadsTo: ["the-selfish-gene"]
+leadsTo: ["the-selfish-gene", "politics-in-china"]
 isbn: "9780062316103"
 asin:
   es: "0099590085"
