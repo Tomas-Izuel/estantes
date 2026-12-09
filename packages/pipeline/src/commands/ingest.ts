@@ -55,12 +55,13 @@ export async function discover(ctx: Context, opts: { fromExport?: string } = {})
 }
 
 /** Subtítulos automáticos de YouTube para lo descubierto sin texto. Marca `transcribed` lo que consigue. */
-export async function fetchSubs(ctx: Context, opts: { limit?: number } = {}) {
+export async function fetchSubs(ctx: Context, opts: { ids?: string[]; limit?: number } = {}) {
   const creator = await loadCreator(ctx);
   const state = readState(ctx);
   const subsDir = dataPath(ctx, "subs");
   const todo = state.sources
     .filter((s) => s.platform === "youtube" && s.status === "discovered" && !hasText(txtPath(ctx, s)))
+    .filter((s) => !opts.ids || opts.ids.includes(s.id))
     .slice(0, opts.limit ?? Infinity);
   downloadSubs(todo.map((s) => s.id), creator.voice.language, subsDir);
   const vtts = fs.readdirSync(subsDir).filter((f) => f.endsWith(".vtt"));
