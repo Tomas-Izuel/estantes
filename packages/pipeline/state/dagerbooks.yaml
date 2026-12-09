@@ -38,6 +38,14 @@ sources:
     url: https://www.youtube.com/shorts/_d8KSqXrUl0
     status: extracted
     at: 2026-10-12
+  - id: _MpfTRDDTN0
+    platform: youtube
+    channel: DotDager
+    title: ⚠ PASÓ ALGO IMPORTANTE ⚠ (y otras cosas) | !discord !falopa !links
+    duration: 16872
+    url: https://www.youtube.com/watch?v=_MpfTRDDTN0
+    status: discovered
+    at: 2026-12-09
   - id: _o_CgJdVtHk
     platform: youtube
     channel: DotDager
@@ -192,6 +200,13 @@ sources:
     url: https://www.youtube.com/shorts/-mgZ6dtkvvY
     status: extracted
     at: 2026-10-12
+  - id: -MPcNcrrsKM
+    platform: youtube
+    channel: DotDager
+    title: Me rechazaron en 6 minutos
+    url: https://www.youtube.com/shorts/-MPcNcrrsKM
+    status: discovered
+    at: 2026-12-09
   - id: 0_qPAtdHNlA
     platform: youtube
     channel: DotDager
@@ -630,6 +645,13 @@ sources:
     url: https://www.youtube.com/watch?v=4-HB0SqASbE
     status: discovered
     at: 2026-10-12
+  - id: 41qHnm_l7Ms
+    platform: youtube
+    channel: DotDager
+    title: No hagan lo que dice este sujeto... terminarán mal
+    url: https://www.youtube.com/shorts/41qHnm_l7Ms
+    status: discovered
+    at: 2026-12-09
   - id: 431orjIOuzE
     platform: youtube
     channel: DagerClips
@@ -637,6 +659,14 @@ sources:
     url: https://www.youtube.com/shorts/431orjIOuzE
     status: extracted
     at: 2026-10-12
+  - id: 43mAAVrndFk
+    platform: youtube
+    channel: DotDager
+    title: ⚠ GTA VI EN PC ⚠ (y otras cosas) | !discord !falopa !links
+    duration: 9660
+    url: https://www.youtube.com/watch?v=43mAAVrndFk
+    status: merged
+    at: 2026-12-09
   - id: 44y9pwfutus
     platform: youtube
     channel: DotDager
@@ -673,6 +703,13 @@ sources:
     url: https://www.youtube.com/shorts/4KS9wNywFyY
     status: extracted
     at: 2026-10-12
+  - id: 4W3-uTrrerk
+    platform: youtube
+    channel: DotDager
+    title: ¿Y si robaba chorizos?
+    url: https://www.youtube.com/shorts/4W3-uTrrerk
+    status: discovered
+    at: 2026-12-09
   - id: 5-M2_5klHu4
     platform: youtube
     channel: DagerClips
@@ -936,6 +973,13 @@ sources:
     url: https://www.youtube.com/shorts/7qXJblFVhxk
     status: extracted
     at: 2026-10-12
+  - id: 7UHQET2nsm8
+    platform: youtube
+    channel: DotDager
+    title: Hizo un IDE con HTML
+    url: https://www.youtube.com/shorts/7UHQET2nsm8
+    status: discovered
+    at: 2026-12-09
   - id: 8-EjVgcrtXc
     platform: youtube
     channel: DotDager
@@ -944,6 +988,13 @@ sources:
     url: https://www.youtube.com/watch?v=8-EjVgcrtXc
     status: extracted
     at: 2026-10-12
+  - id: 85umqHyPWpY
+    platform: youtube
+    channel: DotDager
+    title: Hola, soy el pusilánime
+    url: https://www.youtube.com/shorts/85umqHyPWpY
+    status: discovered
+    at: 2026-12-09
   - id: 8a4VVo6iqL4
     platform: youtube
     channel: DotDager
@@ -1276,6 +1327,13 @@ sources:
     url: https://www.youtube.com/shorts/arn48Q-oRuo
     status: discovered
     at: 2026-10-12
+  - id: aUIFC_wwhsk
+    platform: youtube
+    channel: DotDager
+    title: He llorado de noche
+    url: https://www.youtube.com/shorts/aUIFC_wwhsk
+    status: discovered
+    at: 2026-12-09
   - id: avzvrDtkqW0
     platform: youtube
     channel: DagerClips
@@ -1837,6 +1895,14 @@ sources:
     url: https://www.youtube.com/watch?v=DkIRbodhMlY
     status: extracted
     at: 2026-10-12
+  - id: DLmjUf7Ns8c
+    platform: youtube
+    channel: DotDager
+    title: 😩 RUIDO DE MATE 😩 (y otras cosas) | !discord !falopa !links
+    duration: 11245
+    url: https://www.youtube.com/watch?v=DLmjUf7Ns8c
+    status: merged
+    at: 2026-12-09
   - id: Dlrv235xuVA
     platform: youtube
     channel: DotDager
@@ -2692,6 +2758,14 @@ sources:
     url: https://www.youtube.com/shorts/gO2hZrVYrgA
     status: extracted
     at: 2026-10-12
+  - id: GOf3x2ZELQA
+    platform: youtube
+    channel: DotDager
+    title: 🥜 ¿TODO PIOLA? 🥜 (y otras cosas) | !discord !falopa !links
+    duration: 12595
+    url: https://www.youtube.com/watch?v=GOf3x2ZELQA
+    status: discovered
+    at: 2026-12-09
   - id: GQeIIkktW9Y
     platform: youtube
     channel: DotDager
@@ -2737,6 +2811,13 @@ sources:
     url: https://www.youtube.com/shorts/gu0_7rN31TQ
     status: extracted
     at: 2026-10-12
+  - id: GVhxzJSuOzc
+    platform: youtube
+    channel: DotDager
+    title: Sánguche de Terrabusi con salame
+    url: https://www.youtube.com/shorts/GVhxzJSuOzc
+    status: discovered
+    at: 2026-12-09
   - id: GWeLyb2ZvZk
     platform: youtube
     channel: DagerClips
@@ -2971,6 +3052,13 @@ sources:
     url: https://www.youtube.com/shorts/i1sbws0nPdk
     status: discovered
     at: 2026-11-03
+  - id: i8AI9DSFCcY
+    platform: youtube
+    channel: DotDager
+    title: CUCK CODING
+    url: https://www.youtube.com/shorts/i8AI9DSFCcY
+    status: discovered
+    at: 2026-12-09
   - id: i8mAiYS72iw
     platform: youtube
     channel: DagerClips
@@ -3752,6 +3840,14 @@ sources:
     url: https://www.youtube.com/watch?v=mmQJXcjuZ1U
     status: merged
     at: 2026-10-12
+  - id: MMwC6aQvx2U
+    platform: youtube
+    channel: DotDager
+    title: La INGENIERÍA INVERSA se está garchando a todos. | SOUNDTRACK
+    duration: 1034
+    url: https://www.youtube.com/watch?v=MMwC6aQvx2U
+    status: discovered
+    at: 2026-12-09
   - id: mnRGishwxlQ
     platform: youtube
     channel: DagerClips
@@ -3759,6 +3855,13 @@ sources:
     url: https://www.youtube.com/shorts/mnRGishwxlQ
     status: extracted
     at: 2026-10-12
+  - id: moqET5X_j0s
+    platform: youtube
+    channel: DotDager
+    title: Gracias por tu postulación
+    url: https://www.youtube.com/shorts/moqET5X_j0s
+    status: discovered
+    at: 2026-12-09
   - id: mT7QFcSR9Hc
     platform: youtube
     channel: DotDager
@@ -3874,6 +3977,13 @@ sources:
     url: https://www.youtube.com/watch?v=n81wkPBzh_E
     status: extracted
     at: 2026-10-12
+  - id: N8gNO05_KiY
+    platform: youtube
+    channel: DotDager
+    title: No documentes nada
+    url: https://www.youtube.com/shorts/N8gNO05_KiY
+    status: discovered
+    at: 2026-12-09
   - id: N8y9yUf1gWQ
     platform: youtube
     channel: DotDager
@@ -3925,6 +4035,14 @@ sources:
     url: https://www.youtube.com/shorts/nBFNw6eQKbQ
     status: extracted
     at: 2026-10-12
+  - id: Nd1T5MSrKbc
+    platform: youtube
+    channel: DotDager
+    title: La INGENIERÍA INVERSA se está garchando a todos.
+    duration: 764
+    url: https://www.youtube.com/watch?v=Nd1T5MSrKbc
+    status: discovered
+    at: 2026-12-09
   - id: nd8Ej6oZGUc
     platform: youtube
     channel: DotDager
@@ -4116,7 +4234,7 @@ sources:
   - id: o_s6Q-teA6U
     platform: youtube
     channel: DotDager
-    title: Hoy es JUEVES y este video lo sabe.
+    title: Hoy es MARTES y este video lo sabe.
     duration: 500
     url: https://www.youtube.com/watch?v=o_s6Q-teA6U
     status: merged
@@ -4174,6 +4292,13 @@ sources:
     url: https://www.youtube.com/watch?v=oCUJ9Ko6A3w
     status: extracted
     at: 2026-10-12
+  - id: oDtNaEAhouI
+    platform: youtube
+    channel: DotDager
+    title: Pregunta RIDÍCULA y ESTÚPIDA
+    url: https://www.youtube.com/shorts/oDtNaEAhouI
+    status: discovered
+    at: 2026-12-09
   - id: OE_EQHjbUwE
     platform: youtube
     channel: DagerClips
@@ -4607,6 +4732,13 @@ sources:
     url: https://www.youtube.com/shorts/PtOzifvAvDs
     status: extracted
     at: 2026-10-12
+  - id: PUbe4Iv08ng
+    platform: youtube
+    channel: DotDager
+    title: Patrones de diseño que sí se usan
+    url: https://www.youtube.com/shorts/PUbe4Iv08ng
+    status: discovered
+    at: 2026-12-09
   - id: PVjcZBCLtfU
     platform: youtube
     channel: DagerClips
@@ -4699,6 +4831,13 @@ sources:
     url: https://www.youtube.com/watch?v=qEvVAyWo3_s
     status: extracted
     at: 2026-10-12
+  - id: qFjj-1CZETY
+    platform: youtube
+    channel: DotDager
+    title: El nuevo Tesla Roadster es SALVAJE
+    url: https://www.youtube.com/shorts/qFjj-1CZETY
+    status: discovered
+    at: 2026-12-09
   - id: qgZfHtD_k2M
     platform: youtube
     channel: DotDager
@@ -5738,6 +5877,13 @@ sources:
     url: https://www.youtube.com/watch?v=UZyJbjzZcoU
     status: merged
     at: 2026-10-12
+  - id: V-U0yaaDw1E
+    platform: youtube
+    channel: DotDager
+    title: Mi compañero gana más que yo
+    url: https://www.youtube.com/shorts/V-U0yaaDw1E
+    status: discovered
+    at: 2026-12-09
   - id: v3tK4Uo51lA
     platform: youtube
     channel: ElAntroDeDager
@@ -5746,6 +5892,13 @@ sources:
     url: https://www.youtube.com/watch?v=v3tK4Uo51lA
     status: extracted
     at: 2026-10-12
+  - id: v4IsXH0kZVs
+    platform: youtube
+    channel: DotDager
+    title: No pagues la suscripción anual
+    url: https://www.youtube.com/shorts/v4IsXH0kZVs
+    status: discovered
+    at: 2026-12-09
   - id: V7NNviAqMh4
     platform: youtube
     channel: DagerClips
@@ -5831,6 +5984,13 @@ sources:
     url: https://www.youtube.com/shorts/VIInDFqepU8
     status: extracted
     at: 2026-10-12
+  - id: VIPcA9YjLTM
+    platform: youtube
+    channel: DotDager
+    title: Linus es FULL IA
+    url: https://www.youtube.com/shorts/VIPcA9YjLTM
+    status: discovered
+    at: 2026-12-09
   - id: vkmGXnKMQSc
     platform: youtube
     channel: DotDager
@@ -6233,6 +6393,20 @@ sources:
     url: https://www.youtube.com/shorts/XJ1LDEGZ5Gk
     status: discovered
     at: 2026-10-22
+  - id: xjvKV4XidTQ
+    platform: youtube
+    channel: DotDager
+    title: Traeme un respirador
+    url: https://www.youtube.com/shorts/xjvKV4XidTQ
+    status: discovered
+    at: 2026-12-09
+  - id: xlv-4Zw-apk
+    platform: youtube
+    channel: DotDager
+    title: Pusieron el Mu en el navegador
+    url: https://www.youtube.com/shorts/xlv-4Zw-apk
+    status: discovered
+    at: 2026-12-09
   - id: xMu68-diB1g
     platform: youtube
     channel: DagerClips
@@ -6333,6 +6507,13 @@ sources:
     url: https://www.youtube.com/watch?v=xY0eX_UcgX4
     status: merged
     at: 2026-10-12
+  - id: Y-CY9PAIgLY
+    platform: youtube
+    channel: DotDager
+    title: MUJERCITA DE HR
+    url: https://www.youtube.com/shorts/Y-CY9PAIgLY
+    status: discovered
+    at: 2026-12-09
   - id: Y0viQLHKjYw
     platform: youtube
     channel: DotDager

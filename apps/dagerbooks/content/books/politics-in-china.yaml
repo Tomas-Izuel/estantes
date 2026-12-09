@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../book.schema.json
+
+id: politics-in-china
+seq: 211
+title: "Politics in China"
+authors: ["William A. Joseph"]
+year: 2010
+kind: book
+topics: ["historia"]
+level: 2
+recommendation: fuerte
+summary: "Compilación de ensayos de distintos autores, publicada por Oxford, sobre la política y la historia de China: desde la China dinástica hasta la actualidad, con capítulos sobre Mao, el marxismo y el leninismo, la vida en las ciudades y el campo, e internet."
+context: "Hacía rato que no recomendaba un libro, y este es de China, uno de esos temas sobre los que siempre dice que le gustaría saber más. Lo leyó y lo escuchó como audiolibro durante un par de semanas y le pareció muy bueno, en especial el ensayo sobre Mao. Avisa que es denso, académico y de 600 y pico de páginas, y que al ser ensayos sueltos repiten recaps."
+sources:
+  - url: "https://www.youtube.com/watch?v=DLmjUf7Ns8c&t=5064s"
+    title: "😩 RUIDO DE MATE 😩 (y otras cosas) | !discord !falopa !links"
+    timestamp: "1:24:24"
+    quote: "acá está recomendación de libro. Hace rato que no les recomendaba un libro"
+    stance: "recommends"
+  - url: "https://www.youtube.com/watch?v=DLmjUf7Ns8c&t=5087s"
+    title: "😩 RUIDO DE MATE 😩 (y otras cosas) | !discord !falopa !links"
+    timestamp: "1:24:47"
+    quote: "la verdad que está muy bueno"
+    stance: "recommends"
+  - url: "https://www.youtube.com/watch?v=DLmjUf7Ns8c&t=5519s"
+    title: "😩 RUIDO DE MATE 😩 (y otras cosas) | !discord !falopa !links"
+    timestamp: "1:31:59"
+    quote: "Es un libro denso, es un libro es una publicación más bien académica"
+    stance: "recommends"
+  - url: "https://www.youtube.com/watch?v=DLmjUf7Ns8c&t=6111s"
+    title: "😩 RUIDO DE MATE 😩 (y otras cosas) | !discord !falopa !links"
+    timestamp: "1:41:51"
+    quote: "les recomiendo el libro donde van a aprender más y mejor de todos estos temas"
+    stance: "recommends"
+isbn: "9780195335309"
+asin:
+  es: "0197683215"
+coverId: 9010983
