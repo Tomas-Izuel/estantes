@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../update.schema.json
+
+id: 2026-12-09-libros
+date: 2026-12-09
+title: "Politics in China: la recomendación de libro del stream"
+stream:
+  title: "😩 RUIDO DE MATE 😩 (y otras cosas)"
+  url: "https://www.youtube.com/watch?v=DLmjUf7Ns8c&t=5064s"
+books:
+  - politics-in-china
+improvements:
+  - "Entra Politics in China, la compilación de Oxford que Dager recomendó en el stream: densa, académica y, según él, muy buena."
+  - "Está en la línea Historia y sociedad, después de Sapiens y del Manifiesto comunista."
+  - "Citas nuevas de Dager en Lo que se ve y lo que no se ve, Rebelión en la granja, El gen egoísta, Frankenstein y Parásitos mentales."
