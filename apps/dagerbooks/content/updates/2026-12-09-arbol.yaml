@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../update.schema.json
+
+id: 2026-12-09-arbol
+date: 2026-12-09
+title: "Vista Árbol: el mapa como preguntas, una rama por vez"
+improvements:
+  - "Nueva vista Árbol, al lado de Grafo y Subte: arrancás por «¿De qué querés leer?» y elegís una de las doce líneas."
+  - "Cada libro se abre en lo que desbloquea («¿Y después?»), así seguís una cadena sin perderte en el mapa entero."
+  - "Funciona con todo lo de siempre: buscador, filtros, panel del libro y tu «Lo leí»."
